@@ -1,0 +1,143 @@
+/* ===== General page setup ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 40px 20px;
+    background-color: #f0f4f8;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* ===== Heading styles ===== */
+h1 {
+    color: #0d6efd;
+    border-bottom: 3px solid #e9ecef;
+    padding-bottom: 12px;
+    margin-top: 0;
+    font-size: 2.2em;
+}
+
+.major-tag {
+    font-size: 1.1em;
+    color: #495057;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #1b2a4a;
+    margin-top: 30px;
+    border-left: 4px solid #0d6efd;
+    padding-left: 12px;
+    font-size: 1.4em;
+}
+
+/* ===== Lists ===== */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+.project-title {
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+/* ===== Navigation bar ===== */
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0;
+    margin: 15px 0 25px 0;
+}
+
+nav a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Education table ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #e9ecef;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+/* ===== Media section ===== */
+video, audio {
+    display: block;
+    margin-top: 10px;
+    max-width: 100%;
+}
+
+/* ===== Contact form ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+
+form label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+form input,
+form textarea {
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+form button {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #0d6efd;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #0b5ed7;
+}
+
+/* ===== Footer ===== */
+footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #6c757d;
+    font-size: 0.9em;
+}
