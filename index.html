@@ -18,7 +18,7 @@
 
     <div class="container">
 
-        <!-- Header section: name and major -->
+        <!-- Header section: name and major (uses Flexbox to align items) -->
         <header>
             <!-- Heading tag (h1): full name -->
             <h1>Afnan Salehreh</h1>
@@ -26,7 +26,7 @@
             <p class="major-tag"><strong>Major:</strong> Data Science and Analytics</p>
         </header>
 
-        <!-- Nav tag: navigation bar linking to each section -->
+        <!-- Nav tag: navigation bar linking to each section (uses Flexbox, wraps on small screens) -->
         <nav>
             <!-- Unordered list tag: holds the nav links -->
             <ul>
@@ -41,31 +41,34 @@
             </ul>
         </nav>
 
-        <!-- Section tag: Languages Spoken -->
-        <section id="languages">
-            <!-- Heading tag (h2): section title -->
-            <h2>Languages Spoken</h2>
-            <!-- Unordered list tag: list of languages -->
-            <ul>
-                <li>Thai (Native)</li>
-                <li>English (Intermediate)</li>
-            </ul>
-        </section>
+        <!-- Div tag: groups Languages + Programming side by side using CSS Grid -->
+        <div class="info-grid">
 
-        <!-- Section tag: Programming Languages Used -->
-        <section id="programming">
-            <!-- Heading tag (h2): section title -->
-            <h2>Programming Languages Used</h2>
-            <!-- Unordered list tag: list of programming languages/tools -->
-            <ul>
-                <li>Python (Pandas, NumPy, Matplotlib)</li>
-                <li>SQL</li>
-                <li>R</li>
-                <li>HTML5 / CSS3</li>
-            </ul>
-        </section>
+            <!-- Section tag: Languages Spoken -->
+            <section id="languages">
+                <!-- Heading tag (h2): section title -->
+                <h2>Languages Spoken</h2>
+                <!-- Unordered list tag: list of languages -->
+                <ul>
+                    <li>Thai (Native)</li>
+                    <li>English (Intermediate)</li>
+                </ul>
+            </section>
 
-        <!-- Section tag: Education (new for 4th workshop - uses a table) -->
+            <!-- Section tag: Programming Languages Used -->
+            <section id="programming">
+                <!-- Heading tag (h2): section title -->
+                <h2>Programming Languages Used</h2>
+                <!-- Unordered list tag: list of programming languages/tools -->
+                <ul>
+                    <li>Python (Pandas, NumPy, Matplotlib)</li>
+                    <li>R</li>
+                </ul>
+            </section>
+
+        </div>
+
+        <!-- Section tag: Education (uses a table) -->
         <section id="education">
             <!-- Heading tag (h2): section title -->
             <h2>Education</h2>
@@ -82,28 +85,29 @@
                 <!-- Table body: actual data row -->
                 <tbody>
                     <tr>
-                        <td>2023 - Present</td>
-                        <td>[ใส่ชื่อมหาวิทยาลัย]</td>
+                        <td>2024 - Present</td>
+                        <td>Fatoni University</td>
                         <td>Data Science and Analytics</td>
                     </tr>
                 </tbody>
             </table>
         </section>
 
-        <!-- Section tag: Projects Completed -->
+        <!-- Section tag: Projects Completed (list items use Flexbox internally) -->
         <section id="projects">
             <!-- Heading tag (h2): section title -->
             <h2>Projects Completed</h2>
-            <!-- Unordered list tag: list of project entries -->
-            <ul>
+            <!-- Unordered list tag: list of project entries, styled as a Flexbox grid of cards -->
+            <ul class="projects-list">
                 <li>
                     <!-- Span tag: highlights the project title -->
                     <span class="project-title">Tourism Data Analysis &amp; Web Showcase:</span>
-                    Analyzed travel trends and integrated the insights into an interactive web guide introducing top destinations and local food.
+                    <!-- Span tag: holds the project description, sits next to the title via Flexbox -->
+                    <span class="project-desc">Analyzed travel trends and integrated the insights into an interactive web guide introducing top destinations and local food.</span>
                 </li>
                 <li>
                     <span class="project-title">Exploratory Data Analysis (EDA) Project:</span>
-                    Cleaned, transformed, and visualized datasets to discover key business patterns using Python and SQL.
+                    <span class="project-desc">Cleaned, transformed, and visualized datasets to discover key business patterns using Python and SQL.</span>
                 </li>
             </ul>
         </section>
@@ -119,25 +123,28 @@
             </ul>
         </section>
 
-        <!-- Section tag: Media (new for 4th workshop - video and audio) -->
+        <!-- Section tag: Media (video and audio) -->
         <section id="media">
             <!-- Heading tag (h2): section title -->
             <h2>Media</h2>
             <!-- Paragraph tag: short note about the media -->
             <p>A short introduction video and voice clip:</p>
-            <!-- Video tag: embeds an intro video (replace src with your own file) -->
-            <video controls width="400">
-                <source src="intro.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            <!-- Audio tag: embeds a voice intro clip -->
-            <audio controls>
-                <source src="voice-intro.mp3" type="audio/mpeg">
-                Your browser does not support the audio tag.
-            </audio>
+            <!-- Div tag: groups video + audio side by side using Flexbox -->
+            <div class="media-group">
+                <!-- Video tag: embeds an intro video (replace src with your own file) -->
+                <video controls width="300">
+                    <source src="intro.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <!-- Audio tag: embeds a voice intro clip -->
+                <audio controls>
+                    <source src="voice-intro.mp3" type="audio/mpeg">
+                    Your browser does not support the audio tag.
+                </audio>
+            </div>
         </section>
 
-        <!-- Section tag: Contact form (new for 4th workshop) -->
+        <!-- Section tag: Contact form (uses Flexbox to stack fields) -->
         <section id="contact">
             <!-- Heading tag (h2): section title -->
             <h2>Contact Me</h2>

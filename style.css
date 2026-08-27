@@ -4,7 +4,7 @@ body {
     line-height: 1.6;
     margin: 0;
     padding: 40px 20px;
-    background-color: #f0f4f8;
+    background-color: #f7f3ef;
     color: #333;
 }
 
@@ -17,25 +17,33 @@ body {
     box-shadow: 0 4px 20px rgba(0,0,0,0.08);
 }
 
-/* ===== Heading styles ===== */
-h1 {
-    color: #0d6efd;
+/* ===== Header (FLEXBOX) ===== */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
     border-bottom: 3px solid #e9ecef;
     padding-bottom: 12px;
-    margin-top: 0;
+}
+
+h1 {
+    color: #8B5E3C;
+    margin: 0;
     font-size: 2.2em;
 }
 
 .major-tag {
     font-size: 1.1em;
     color: #495057;
-    margin-bottom: 25px;
+    margin: 0 0 25px 0;
 }
 
 h2 {
-    color: #1b2a4a;
+    color: #4a342a;
     margin-top: 30px;
-    border-left: 4px solid #0d6efd;
+    border-left: 4px solid #8B5E3C;
     padding-left: 12px;
     font-size: 1.4em;
 }
@@ -51,10 +59,10 @@ li {
 
 .project-title {
     font-weight: bold;
-    color: #0d6efd;
+    color: #8B5E3C;
 }
 
-/* ===== Navigation bar ===== */
+/* ===== Navigation bar (FLEXBOX) ===== */
 nav ul {
     list-style: none;
     display: flex;
@@ -65,13 +73,25 @@ nav ul {
 }
 
 nav a {
-    color: #0d6efd;
+    color: #8B5E3C;
     text-decoration: none;
     font-weight: bold;
 }
 
 nav a:hover {
     text-decoration: underline;
+}
+
+/* ===== Languages + Programming side by side (CSS GRID) ===== */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.info-grid section h2 {
+    margin-top: 0;
 }
 
 /* ===== Education table ===== */
@@ -88,18 +108,46 @@ th, td {
 }
 
 th {
-    background-color: #0d6efd;
+    background-color: #8B5E3C;
     color: #fff;
 }
 
-/* ===== Media section ===== */
-video, audio {
-    display: block;
+/* ===== Projects list (FLEXBOX) ===== */
+.projects-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.projects-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background-color: #f7f1ea;
+    border-radius: 8px;
+    padding: 12px 15px;
+}
+
+.project-desc {
+    color: #333;
+}
+
+/* ===== Media section (FLEXBOX) ===== */
+.media-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
     margin-top: 10px;
+}
+
+video, audio {
     max-width: 100%;
 }
 
-/* ===== Contact form ===== */
+/* ===== Contact form (FLEXBOX) ===== */
 form {
     display: flex;
     flex-direction: column;
@@ -123,7 +171,7 @@ form textarea {
 form button {
     margin-top: 15px;
     padding: 10px;
-    background-color: #0d6efd;
+    background-color: #8B5E3C;
     color: #fff;
     border: none;
     border-radius: 6px;
@@ -131,7 +179,7 @@ form button {
 }
 
 form button:hover {
-    background-color: #0b5ed7;
+    background-color: #6F4A2E;
 }
 
 /* ===== Footer ===== */
