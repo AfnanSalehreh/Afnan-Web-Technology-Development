@@ -1,0 +1,24 @@
+{
+  "name": "afnan-web-technology-development",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build-css": "tailwindcss build src/styles.css -o public/styles.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AfnanSalehreh/Afnan-Web-Technology-Development.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AfnanSalehreh/Afnan-Web-Technology-Development/issues"
+  },
+  "homepage": "https://github.com/AfnanSalehreh/Afnan-Web-Technology-Development#readme",
+  "dependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
