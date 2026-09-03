@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตัวอย่าง JavaScript Alert, Confirm, Prompt</title>
+    <script src="Guessing number game.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* ปรับเป็น column เพื่อเรียงปุ่มลงมาเป็นแนวตั้ง */
+        .button-group {
+            display: flex;
+            flex-direction: column; /* เรียงเป็นแนวตั้ง */
+            gap: 12px;             /* ระยะห่างระหว่างปุ่ม */
+            width: 100%;
+            max-width: 220px;      /* กำหนดความกว้างสูงสุดให้ปุ่มเท่ากันทุกใบ */
+            margin-top: 15px;
+        }
+
+        .btn {
+            width: 100%;           /* ยืดความกว้างให้เต็มกล่องเท่ากันหมด */
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-alert { background-color: #e74c3c; }
+        .btn-confirm { background-color: #f39c12; }
+        .btn-prompt { background-color: #3498db; }
+
+        #result {
+            margin-top: 25px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #2c3e50;
+            min-height: 27px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>ทดสอบใช้งาน JavaScript Dialog Boxes</h2>
+    
+    <div class="button-group">
+        <button class="btn btn-alert" onclick="showAlert()">1. Alert</button>
+        <button class="btn btn-confirm" onclick="showConfirm()">2. Confirm</button>
+        <button class="btn btn-prompt" onclick="showPrompt()">3. Prompt</button>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+        function showAlert() {
+            alert("ยินดีต้อนรับ! นี่คือข้อความแจ้งเตือนจาก Alert Box");
+        }
+
+        function showConfirm() {
+            let isConfirmed = confirm("คุณต้องการดำเนินการต่อหรือไม่?");
+            let resultDiv = document.getElementById("result");
+            
+            if (isConfirmed) {
+                resultDiv.innerText = "ผลลัพธ์จาก Confirm: คุณกด OK (ตกลง)";
+            } else {
+                resultDiv.innerText = "ผลลัพธ์จาก Confirm: คุณกด Cancel (ยกเลิก)";
+            }
+        }
+
+        function showPrompt() {
+            let userName = prompt("กรุณากรอกชื่อของคุณ:", "สมชาย");
+            let resultDiv = document.getElementById("result");
+            
+            if (userName !== null && userName !== "") {
+                resultDiv.innerText = "ผลลัพธ์จาก Prompt: สวัสดีครับคุณ " + userName;
+            } else if (userName === "") {
+                resultDiv.innerText = "ผลลัพธ์จาก Prompt: คุณไม่ได้กรอกชื่อ";
+            } else {
+                resultDiv.innerText = "ผลลัพธ์จาก Prompt: คุณยกเลิกการกรอกข้อมูล";
+            }
+        }
+    </script>
+
+</body>
+</html>
