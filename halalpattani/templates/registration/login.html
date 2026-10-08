@@ -1,0 +1,108 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>เข้าสู่ระบบ | Halal Pattani</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                🍽️ Halal Pattani 🤎
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="detail-page">
+
+        <div class="review-form-card">
+
+            <h1>
+                เข้าสู่ระบบ
+            </h1>
+
+            <p>
+                เข้าสู่ระบบเพื่อเขียนรีวิวร้านอาหาร
+            </p>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <label for="id_username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    id="id_username"
+                    required
+                >
+
+
+                <label for="id_password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    id="id_password"
+                    required
+                >
+
+
+                {% if form.errors %}
+
+                    <p>
+                        Username หรือ Password ไม่ถูกต้อง
+                    </p>
+
+                {% endif %}
+
+
+                <button
+                    type="submit"
+                    class="review-submit"
+                >
+                    เข้าสู่ระบบ 🤎
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="footer-bottom">
+
+            <small>
+                © 2026 Halal Pattani
+            </small>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

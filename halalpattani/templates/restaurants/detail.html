@@ -1,0 +1,433 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {{ restaurant.name }} | Halal Pattani
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+         ========================= -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a
+                href="/"
+                class="logo"
+            >
+                🍽️ Halal Pattani 🤎
+            </a>
+
+            <div class="nav-links">
+
+                <a href="/">
+                    หน้าแรก
+                </a>
+
+                <a href="/#restaurants">
+                    ร้านอาหาร
+                </a>
+
+            </div>
+
+            <div class="nav-actions">
+
+    {% if user.is_authenticated %}
+
+        <span>
+            👤 {{ user.username }}
+        </span>
+
+        <form
+            method="post"
+            action="{% url 'logout' %}"
+            style="display: inline;"
+        >
+            {% csrf_token %}
+
+            <button type="submit">
+                Logout
+            </button>
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'login' %}">
+            LOGIN
+        </a>
+
+    {% endif %}
+
+</div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         DETAIL PAGE
+         ========================= -->
+
+    <main class="detail-page">
+
+
+        <!-- Back -->
+
+        <a
+            href="/"
+            class="detail-back"
+        >
+            ← กลับไปร้านอาหารทั้งหมด
+        </a>
+
+
+
+        <!-- Restaurant information -->
+
+        <div class="detail-card">
+
+
+            <!-- Image -->
+
+            <div class="detail-image">
+
+                {% if restaurant.image %}
+
+                    <img
+                        src="{{ restaurant.image.url }}"
+                        alt="{{ restaurant.name }}"
+                    >
+
+                {% else %}
+
+                    <div class="detail-placeholder">
+                        🍛
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- Information -->
+
+            <div class="detail-content">
+
+
+                {% if restaurant.halal_verified %}
+
+                    <span class="detail-halal">
+                        ✓ HALAL VERIFIED
+                    </span>
+
+                {% endif %}
+
+
+                <h1>
+                    {{ restaurant.name }}
+                </h1>
+
+
+                <p class="detail-type">
+                    🍴 {{ restaurant.food_type }}
+                </p>
+
+
+                <p class="detail-address">
+                    📍 {{ restaurant.address }}
+                </p>
+
+
+
+                {% if restaurant.description %}
+
+                    <div class="detail-description">
+
+                        <h2>
+                            รายละเอียดร้าน
+                        </h2>
+
+                        <p>
+                            {{ restaurant.description }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+
+                <!-- Restaurant information -->
+
+                <div class="detail-info">
+
+
+                    <div>
+
+                        <span>
+                            สถานะ
+                        </span>
+
+                        {% if restaurant.halal_verified %}
+
+                            <strong>
+                                ✓ ยืนยันฮาลาลแล้ว
+                            </strong>
+
+                        {% else %}
+
+                            <strong>
+                                ร้านอาหาร
+                            </strong>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <div>
+
+                        <span>
+                            ช่วงราคา
+                        </span>
+
+                        <strong>
+                            {{ restaurant.get_price_range_display }}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             REVIEWS
+             ========================= -->
+
+        <section class="reviews-section">
+
+    <h2>
+        ⭐ รีวิวจากผู้ใช้งาน
+    </h2>
+
+    <div class="review-summary">
+
+        <div class="review-score">
+            <span class="review-star">⭐</span>
+
+            <strong>
+                {{ restaurant.average_rating }}
+            </strong>
+        </div>
+
+        <div class="review-summary-text">
+            <span>คะแนนเฉลี่ย</span>
+            <small>
+                จาก {{ review_count }} รีวิว
+            </small>
+        </div>
+
+    </div>
+
+    <div class="review-form-card">
+        
+        <h3>
+            แสดงความคิดเห็น
+        </h3>
+
+        <form
+            method="post"
+            class="review-form"
+        >
+
+            {% csrf_token %}
+
+            <label for="rating">
+                ให้คะแนนร้าน
+            </label>
+
+            <select
+                name="rating"
+                id="rating"
+                required
+            >
+                <option value="">
+                    เลือกคะแนน
+                </option>
+
+                <option value="5">
+                    ⭐⭐⭐⭐⭐ 5 ดาว
+                </option>
+
+                <option value="4">
+                    ⭐⭐⭐⭐ 4 ดาว
+                </option>
+
+                <option value="3">
+                    ⭐⭐⭐ 3 ดาว
+                </option>
+
+                <option value="2">
+                    ⭐⭐ 2 ดาว
+                </option>
+
+                <option value="1">
+                    ⭐ 1 ดาว
+                </option>
+            </select>
+
+
+            <label for="comment">
+                ความคิดเห็น
+            </label>
+
+            <textarea
+                name="comment"
+                id="comment"
+                rows="5"
+                placeholder="เขียนความคิดเห็นเกี่ยวกับร้านนี้..."
+                required
+            ></textarea>
+
+
+            <button
+                type="submit"
+                class="review-submit"
+            >
+                ส่งรีวิว ⭐
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="review-list">
+
+        {% for review in reviews %}
+
+            <div class="review-card">
+
+                <div class="review-top">
+
+                    <strong>
+                        ผู้ใช้งานไม่ระบุชื่อ
+                    </strong>
+
+                    <span>
+                        ⭐ {{ review.rating }}/5
+                    </span>
+
+                </div>
+
+                <p>
+                    {{ review.comment }}
+                </p>
+
+                <small>
+                    {{ review.created_at|date:"d/m/Y" }}
+                </small>
+
+            </div>
+
+        {% empty %}
+
+            <div class="no-review">
+                ยังไม่มีรีวิวสำหรับร้านนี้
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+
+                <h3>
+                    Halal Pattani 🤎
+                </h3>
+
+                <p>
+                    เว็บไซต์ค้นหาร้านอาหารฮาลาล
+                    ในจังหวัดปัตตานี
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="/">
+                    หน้าแรก
+                </a>
+
+                <a href="/#restaurants">
+                    ร้านอาหาร
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <small>
+                © 2026 Halal Pattani
+            </small>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

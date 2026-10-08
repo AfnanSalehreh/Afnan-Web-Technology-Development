@@ -5,7 +5,7 @@
     <!-- Meta tag: defines character encoding -->
     <meta charset="UTF-8">
     <!-- Meta tag: makes the page responsive on mobile -->
-    <meta name="viewport" content="width=device-width, initial-scale=2.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Meta tag: page description for search engines -->
     <meta name="description" content="The CV of Afnan Salehreh">
     <!-- Title tag: text shown in the browser tab -->
@@ -13,130 +13,147 @@
     <!-- Link tag: connects this HTML file to the external CSS file -->
     <link rel="stylesheet" href="midterm.css">
 </head>
-<body>
+<body id="top">
     <!-- Body tag: contains all visible content of the page -->
 
-    <div class="container">
+    <!-- Header section: full-width hero band with flag image, title and tagline -->
+    <header class="hero">
+        <!-- Img tag: Palestine flag image -->
+        <img src="palestine.jpeg" alt="Flag_of_Palestine" class="hero-flag">
+        <!-- Heading tag (h1): page title -->
+        <h1>Palestine Explorer</h1>
+        <!-- Paragraph tag: tagline -->
+        <p class="major-tag">All eyes on Palestine</p>
+    </header>
 
-        <!-- Header section: name and major (uses Flexbox to align items) -->
-        <header>
-            <!-- Heading tag (h1): full name -->
-            <img src="palestine.jpeg" style="width: 20%;height: auto;"alt="Flag_of_Palestine">
-            <h1>Palestine Explorer </h1>
-            <p class=</strong> All eyes on palestine</p>
-            <!-- Paragraph tag: major/field of study -->
-         
-        </header>
+    <!-- Nav tag: pill-style navigation bar linking to each section (uses Flexbox, wraps on small screens) -->
+    <nav>
+        <!-- Unordered list tag: holds the nav links -->
+        <ul>
+            <!-- List item tag: single nav link -->
+            <li><a href="#top">Top</a></li>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#governorates">Palestinian Governorates</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#bottom">Bottom</a></li>
+        </ul>
+    </nav>
 
-    </div>
+    <!-- Main tag: wraps all the page's content sections -->
+    <main>
 
-        <!-- Nav tag: navigation bar linking to each section (uses Flexbox, wraps on small screens) -->
-         <nav>
-            <!-- Unordered list tag: holds the nav links -->
-            <ul>
-                <!-- List item tag: single nav link -->
-                <li><a href="#Top">Top</a></li>
-                <li><a href="#Introduction">Introduction</a></li>
-                <li><a href="#Palestinian Governorates">Palestinian Governorates</a></li>
-                <li><a href="#Contact">Contact</a></li>
-                <li><a href="#Bottom">Bottom</a></li>
-            
-            </ul>
-         </nav>
+        <!-- Div tag: tinted band wrapping the Introduction section -->
+        <div class="band band-tint">
+            <section id="introduction">
+                <!-- Heading tag (h2): section title -->
+                <h2>Introduction</h2>
+                <!-- Paragraph tag: introductory text -->
+                <p>
+                    Palestine is a small region of land that has played a prominent role in the ancient and modern history of the Middle East. The history of Palestine has been marked by frequent political conflict and violent land seizures because of its importance to several major world religions, and because Palestine sits at a valuable geographic crossroads between Africa and Asia. Today, Arab people who call this territory home are known as Palestinians.
+                </p>
+            </section>
+        </div>
 
+        <!-- Div tag: plain band wrapping the Governorates section -->
+        <div class="band">
+            <section id="governorates">
+                <!-- Heading tag (h2): section title -->
+                <h2>Palestinian Governorates</h2>
+                <!-- Paragraph tag: overview of the governorates -->
+                <p>
+                    The Governorates of Palestine are the 16 administrative districts created by the Palestinian Authority under the 1995 Oslo Accords. They are divided between two main regions: the West Bank (11 governorates, including Jerusalem/Al-Quds) and the Gaza Strip (5 governorates). Each district is run by a presidentially appointed governor who oversees local municipalities, public services, and security.
+                </p>
 
-<section id="Introduction">
-<h2>Introduction</h2>
+                <!-- Img tag: Al-Quds image -->
+                <img src="quds.avif" alt="Flag_of_Palestine" class="gov-image">
+                <!-- Paragraph tag: about Al-Quds -->
+                <p>
+                    Al-Quds is the Arabic name for Jerusalem—meaning "The Holy"—and is a deeply sacred city for Islam (housing the Al-Aqsa Mosque), Christianity, and Judaism. Beyond the physical city, the term is also widely used to refer to the Quds Force, which is Iran's elite overseas military intelligence unit, as well as Quds Day, an annual international protest held on the last Friday of Ramadan to support the Palestinian cause.
+                </p>
 
-    <p>
-    Palestine is a small region of land that has played a prominent role in the ancient and modern history of the Middle East. The history of Palestine has been marked by frequent political conflict and violent land seizures because of its importance to several major world religions, and because Palestine sits at a valuable geographic crossroads between Africa and Asia. Today, Arab people who call this territory home are known as Palestinians.
-</p></section>
+                <!-- Img tag: Al-Khalil image -->
+                <img src="khalil.jpg" alt="Flag_of_Palestine" class="gov-image">
+                <!-- Paragraph tag: about Al-Khalil -->
+                <p>
+                    Khaleel is the heart of the once-vibrant city of al-Khalil in the West Bank, now a ghost town of abandoned shops, empty houses and dirty streets, and is another victim in the long-running Israel-Palestine conflict.
+                </p>
 
-<section id="Palestinian Governorates">
-<h2>Palestinian Governorates</h2>
-     <p>
-        The Governorates of Palestine are the 16 administrative districts created by the Palestinian Authority under the 1995 Oslo Accords. They are divided between two main regions: the West Bank (11 governorates, including Jerusalem/Al-Quds) and the Gaza Strip (5 governorates). Each district is run by a presidentially appointed governor who oversees local municipalities, public services, and security.
-</p>
+                <!-- Img tag: Khan Younis image -->
+                <img src="khanyounis.webp" alt="Flag_of_Palestine" class="gov-image">
+                <!-- Paragraph tag: about Khan Younis -->
+                <p>
+                    Khan Yunis is a major city and administrative district located in the southern Gaza Strip. Founded in the 14th century as a fortified Mamluk trading outpost, it grew into Gaza's second-most populous urban center. Today, the area consists of the main city, vast agricultural lands, and a long-standing refugee camp. Following the extensive destruction from recent military conflicts, it currently functions primarily as a crowded hub for internally displaced families and international humanitarian aid operations.
+                </p>
 
-    <img src="quds.avif" style="width: 70%;height: auto;"alt="Flag_of_Palestine">
-    
-    <p>
-    Al-Quds is the Arabic name for Jerusalem—meaning "The Holy"—and is a deeply sacred city for Islam (housing the Al-Aqsa Mosque), Christianity, and Judaism. Beyond the physical city, the term is also widely used to refer to the Quds Force, which is Iran's elite overseas military intelligence unit, as well as Quds Day, an annual international protest held on the last Friday of Ramadan to support the Palestinian cause.
-</p>
+                <!-- Img tag: Yafa image -->
+                <img src="yafa.webp" alt="Flag_of_Palestine" class="gov-image">
+                <!-- Paragraph tag: about Yafa -->
+                <p>
+                    Yafa (or Jaffa) is a 4,000-year-old Mediterranean port city that historically served as Palestine's main economic and cultural gateway, famous for exporting Jaffa oranges. Following the 1948 war, it was merged into the Israeli municipality of Tel Aviv-Yafo. Today, it is a mixed neighborhood known for its historic stone alleys and old fishing harbor.
+                </p>
 
+                <!-- Img tag: Rafah image -->
+                <img src="rafah.webp" alt="Flag_of_Palestine" class="gov-image">
+                <!-- Paragraph tag: about Rafah -->
+                <p>
+                    Rafah is a crucial border city in the southernmost Gaza Strip that hosts the sole crossing to Egypt not controlled by Israel [Rafah Border Crossing]. Historically split between Egyptian and Palestinian sides, it recently became the primary sanctuary for over a million displaced people and the focal point for international humanitarian aid.
+                </p>
 
-<img src="khalil.jpg" style="width: 70%;height: auto;"alt="Flag_of_Palestine">
+                <!-- Img tag: Gaza image -->
+                <img src="gaza.jpg" alt="Flag_of_Palestine" class="gov-image">
+                <!-- Paragraph tag: about Gaza City -->
+                <p>
+                    Gaza (or Gaza City) is an ancient Mediterranean port city and the largest urban center within the Gaza Strip. With over 3,000 years of history, it historically served as a vital trade crossroads between Africa, Asia, and Europe. Today, as the administrative heart of the Palestinian territory, it faces severe humanitarian challenges and widespread destruction due to ongoing regional military conflict.
+                </p>
+            </section>
+        </div>
 
-    <p>
-    Khaleel is The heart of the once-vibrant city of al-Khalil in the West Bank is now a ghost town of abandoned shops, empty houses and dirty streets and is another victim in the long-running Israel-Palestine conflict
-</p>
+        <!-- Div tag: tinted band wrapping the Contact section -->
+        <div class="band band-tint">
+            <section id="contact">
+                <!-- Heading tag (h2): section title -->
+                <h2>Contact</h2>
+                <!-- Form tag: lets visitors send a message -->
+                <form action="#" method="post">
+                    <!-- Label + input tags: name field -->
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
 
-<img src="khanyounis.webp" style="width: 50%;height: auto;"alt="Flag_of_Palestine">
+                    <!-- Label + input tags: subject field -->
+                    <label for="subject">Subject:</label>
+                    <input type="text" id="subject" name="subject" required>
 
-    <p>
-    Khan Yunis is a major city and administrative district located in the southern Gaza Strip. Founded in the 14th century as a fortified Mamluk trading outpost, it grew into Gaza's second-most populous urban center. Today, the area consists of the main city, vast agricultural lands, and a long-standing refugee camp. Following the extensive destruction from recent military conflicts, it currently functions primarily as a crowded hub for internally displaced families and international humanitarian aid operations.
-</p>
+                    <!-- Label + input tags: phone number field -->
+                    <label for="phone">Phone number:</label>
+                    <input type="tel" id="phone" name="phone" required>
 
-<img src="yafa.webp" style="width: 50%;height: auto;"alt="Flag_of_Palestine">
+                    <!-- Label + input tags: email address field -->
+                    <label for="email">Email address:</label>
+                    <input type="email" id="email" name="email" required>
 
-    <p>
-    Yafa (or Jaffa) is a 4,000-year-old Mediterranean port city that historically served as Palestine's main economic and cultural gateway, famous for exporting Jaffa oranges. Following the 1948 war, it was merged into the Israeli municipality of Tel Aviv-Yafo. Today, it is a mixed neighborhood known for its historic stone alleys and old fishing harbor.
-</p>
+                    <!-- Label + input tags: secret word field -->
+                    <label for="secret-word">Secret word:</label>
+                    <input type="text" id="secret-word" name="secret-word" required>
 
-<img src="rafah.webp" style="width: 50%;height: auto;"alt="Flag_of_Palestine">
+                    <!-- Label + textarea tags: message field -->
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4"></textarea>
 
-    <p>
-    Rafah is a crucial border city in the southernmost Gaza Strip that hosts the sole crossing to Egypt not controlled by Israel [Rafah Border Crossing]. Historically split between Egyptian and Palestinian sides, it recently became the primary sanctuary for over a million displaced people and the focal point for international humanitarian aid.
- </p>
+                    <!-- Button tag: submits the form -->
+                    <button type="submit">Send</button>
+                </form>
+            </section>
+        </div>
 
-<img src="gaza.jpg" style="width: 50%;height: auto;"alt="Flag_of_Palestine">
+    </main>
 
-    <p>
-    Gaza (or Gaza City) is an ancient Mediterranean port city and the largest urban center within the Gaza Strip. With over 3,000 years of history, it historically served as a vital trade crossroads between Africa, Asia, and Europe. Today, as the administrative heart of the Palestinian territory, it faces severe humanitarian challenges and widespread destruction due to ongoing regional military conflict.
-</p></section>
-
- <section id="Contact">
- <h2>Contact</h2>
-            <!-- Form tag: lets visitors send a message -->
-            <form action="#" method="post">
-                <!-- Label + input tags: name field -->
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required>
-
-                <!-- Label + input tags: subject field -->
-                <label for="subject">subject:</label>
-                <input type="subject" id="subject" name="subject" required>
-
-                <!-- Label + input tags: phone number field -->
-                <label for="phone number">phone number:</label>
-                <input type="phone number" id="phone number" name="phone number" required>
-
-                <!-- Label + input tags: email address field -->
-                <label for="email address">email address:</label>
-                <input type="email address" id="email address" name="email address" required>
-
-                 <!-- Label + input tags: secret word field -->
-                <label for="secret word">secret word:</label>
-                <input type="secret word" id="secret word" name="secret word" required>
-
-                <!-- Label + textarea tags: message field -->
-                <label for="message">Message:</label>
-                <textarea id="message" name="message" rows="4"></textarea>
-
-                <!-- Button tag: submits the form -->
-                <button type="submit">Send</button>
-            </form>
-    </section>
-
-    <section id="Bottom">
-    <footer>
-            <!-- Paragraph tag: copyright note -->
-            <p>&copy; Afnan Salehreh 672437002 . All rights reserved.</p>
-            <a href="#Top">
-            Back to top </a>
-        </footer>
-    </section>
-
+    <!-- Footer tag: bottom of the page -->
+    <footer id="bottom">
+        <!-- Paragraph tag: copyright note -->
+        <p>&copy; Afnan Salehreh 672437002. All rights reserved.</p>
+        <!-- Anchor tag: jumps back to the top of the page (id="top" on the body) -->
+        <a id="go" href="#top">Back to top</a>
+    </footer>
 
 </body>
 </html>

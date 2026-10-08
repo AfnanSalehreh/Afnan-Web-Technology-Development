@@ -10,170 +10,194 @@
     <meta name="description" content="The CV of Afnan Salehreh">
     <!-- Title tag: text shown in the browser tab -->
     <title>CV Afnan Salehreh</title>
-    <!-- Link tag: connects this HTML file to the external CSS file -->
-    <link rel="stylesheet" href="style.css">
+    <!-- Link tag: loads the Google Font used across the page -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">    <link rel="stylesheet" href="style.css">
+    <!-- Script tag: connects this HTML file to the external JavaScript file -->
+    <script src="mycvscript.js"></script>
 </head>
-<body>
+<body id="top">
     <!-- Body tag: contains all visible content of the page -->
 
-    <div class="container">
+    <!-- Header section: full-width hero band with name and major -->
+    <header class="hero">
+        <!-- Heading tag (h1): full name -->
+        <h1>Afnan Salehreh</h1>
+        <!-- Paragraph tag: major/field of study -->
+        <p class="major-tag">Data Science &amp; Analytics</p>
+    </header>
 
-        <!-- Header section: name and major (uses Flexbox to align items) -->
-        <header>
-            <!-- Heading tag (h1): full name -->
-            <h1>Afnan Salehreh</h1>
-            <!-- Paragraph tag: major/field of study -->
-            <p class="major-tag"><strong>Major:</strong> Data Science and Analytics</p>
-        </header>
+    <!-- Nav tag: pill-style navigation bar linking to each section (uses Flexbox, wraps on small screens) -->
+    <nav>
+        <!-- Unordered list tag: holds the nav links -->
+        <ul>
+            <!-- List item tag: single nav link -->
+            <li><a href="#languages">Languages</a></li>
+            <li><a href="#programming">Programming</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#activities">Activities</a></li>
+            <li><a href="#media">Media</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-        <!-- Nav tag: navigation bar linking to each section (uses Flexbox, wraps on small screens) -->
-        <nav>
-            <!-- Unordered list tag: holds the nav links -->
-            <ul>
-                <!-- List item tag: single nav link -->
-                <li><a href="#languages">Languages</a></li>
-                <li><a href="#programming">Programming</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#activities">Activities</a></li>
-                <li><a href="#media">Media</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <!-- Main tag: wraps all the page's content sections -->
+    <main>
 
-        <!-- Div tag: groups Languages + Programming side by side using CSS Grid -->
-        <div class="info-grid">
+        <!-- Div tag: groups Languages + Programming side by side using CSS Grid, tinted band -->
+        <div class="band band-tint">
+            <div class="info-grid">
 
-            <!-- Section tag: Languages Spoken -->
-            <section id="languages">
-                <!-- Heading tag (h2): section title -->
-                <h2>Languages Spoken</h2>
-                <!-- Unordered list tag: list of languages -->
-                <ul>
-                    <li>Thai (Native)</li>
-                    <li>English (Intermediate)</li>
-                </ul>
-            </section>
+                <!-- Section tag: Languages Spoken -->
+                <section id="languages">
+                    <!-- Heading tag (h2): section title -->
+                    <h2>Languages Spoken</h2>
+                    <!-- Unordered list tag: list of languages -->
+                    <ul>
+                        <li>Thai (Native)</li>
+                        <li>English (Intermediate)</li>
+                    </ul>
+                </section>
 
-            <!-- Section tag: Programming Languages Used -->
-            <section id="programming">
-                <!-- Heading tag (h2): section title -->
-                <h2>Programming Languages Used</h2>
-                <!-- Unordered list tag: list of programming languages/tools -->
-                <ul>
-                    <li>Python (Pandas, NumPy, Matplotlib)</li>
-                    <li>R</li>
-                </ul>
-            </section>
+                <!-- Section tag: Programming Languages Used -->
+                <section id="programming">
+                    <!-- Heading tag (h2): section title -->
+                    <h2>Programming Languages </h2>
+                    <!-- Unordered list tag: list of programming languages/tools -->
+                    <ul>
+                        <li>Python (Pandas, NumPy, Matplotlib)</li>
+                        <li>R</li>
+                    </ul>
+                </section>
 
+            </div>
         </div>
 
-        <!-- Section tag: Education (uses a table) -->
-        <section id="education">
-            <!-- Heading tag (h2): section title -->
-            <h2>Education</h2>
-            <!-- Table tag: shows education history in rows/columns -->
-            <table>
-                <!-- Table head: column headers -->
-                <thead>
-                    <tr>
-                        <th>Year</th>
-                        <th>Institution</th>
-                        <th>Program</th>
-                    </tr>
-                </thead>
-                <!-- Table body: actual data row -->
-                <tbody>
-                    <tr>
-                        <td>2024 - Present</td>
-                        <td>Fatoni University</td>
-                        <td>Data Science and Analytics</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+        <!-- Div tag: plain band wrapping the Education table -->
+        <div class="band">
+            <!-- Section tag: Education (uses a table) -->
+            <section id="education">
+                <!-- Heading tag (h2): section title -->
+                <h2>Education</h2>
+                <!-- Table tag: shows education history in rows/columns -->
+                <table>
+                    <!-- Table head: column headers -->
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Institution</th>
+                            <th>Program</th>
+                        </tr>
+                    </thead>
+                    <!-- Table body: actual data row -->
+                    <tbody>
+                        <tr>
+                            <td>2024 - Present</td>
+                            <td>Fatoni University</td>
+                            <td>Data Science and Analytics</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
 
-        <!-- Section tag: Projects Completed (list items use Flexbox internally) -->
-        <section id="projects">
-            <!-- Heading tag (h2): section title -->
-            <h2>Projects Completed</h2>
-            <!-- Unordered list tag: list of project entries, styled as a Flexbox grid of cards -->
-            <ul class="projects-list">
-                <li>
-                    <!-- Span tag: highlights the project title -->
-                    <span class="project-title">Tourism Data Analysis &amp; Web Showcase:</span>
-                    <!-- Span tag: holds the project description, sits next to the title via Flexbox -->
-                    <span class="project-desc">Analyzed travel trends and integrated the insights into an interactive web guide introducing top destinations and local food.</span>
-                </li>
-                <li>
-                    <span class="project-title">Exploratory Data Analysis (EDA) Project:</span>
-                    <span class="project-desc">Cleaned, transformed, and visualized datasets to discover key business patterns using Python and SQL.</span>
-                </li>
-            </ul>
-        </section>
+        <!-- Div tag: tinted band wrapping Projects -->
+        <div class="band band-tint">
+            <!-- Section tag: Projects Completed (list items use Flexbox internally) -->
+            <section id="projects">
+                <!-- Heading tag (h2): section title -->
+                <h2>Projects Completed</h2>
+                <!-- Unordered list tag: list of project entries -->
+                <ul class="projects-list">
+                    <li>
+                        <!-- Span tag: highlights the project title -->
+                        <span class="project-title">Tourism Data Analysis &amp; Web Showcase:</span>
+                        <!-- Span tag: holds the project description, sits next to the title via Flexbox -->
+                        <span class="project-desc">Analyzed travel trends and integrated the insights into an interactive web guide introducing top destinations and local food.</span>
+                    </li>
+                    <li>
+                        <span class="project-title">Exploratory Data Analysis (EDA) Project:</span>
+                        <span class="project-desc">Cleaned, transformed, and visualized datasets to discover key business patterns using Python and SQL.</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
 
-        <!-- Section tag: Activities & Engagements -->
-        <section id="activities">
-            <!-- Heading tag (h2): section title -->
-            <h2>Activities &amp; Engagements</h2>
-            <!-- Unordered list tag: list of activities -->
-            <ul>
-                <li>Participated in Data Science &amp; Machine Learning Workshops.</li>
-                <li>Joined Academic Tech Seminars and collaborative group coding projects.</li>
-            </ul>
-        </section>
+        <!-- Div tag: plain band wrapping Activities -->
+        <div class="band">
+            <!-- Section tag: Activities & Engagements -->
+            <section id="activities">
+                <!-- Heading tag (h2): section title -->
+                <h2>Activities &amp; Engagements</h2>
+                <!-- Unordered list tag: list of activities -->
+                <ul>
+                    <li>Participated in Data Science &amp; Machine Learning Workshops.</li>
+                    <li>Joined Academic Tech Seminars and collaborative group coding projects.</li>
+                </ul>
+            </section>
+        </div>
 
-        <!-- Section tag: Media (video and audio) -->
-        <section id="media">
-            <!-- Heading tag (h2): section title -->
-            <h2>Media</h2>
-            <!-- Paragraph tag: short note about the media -->
-            <p>A short introduction video and voice clip:</p>
-            <!-- Div tag: groups video + audio side by side using Flexbox -->
-            <div class="media-group">
-                <!-- Video tag: embeds an intro video (replace src with your own file) -->
-                <video controls width="300">
-                    <source src="intro.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <!-- Audio tag: embeds a voice intro clip -->
-                <audio controls>
-                    <source src="voice-intro.mp3" type="audio/mpeg">
-                    Your browser does not support the audio tag.
-                </audio>
-            </div>
-        </section>
+        <!-- Div tag: tinted band wrapping Media -->
+        <div class="band band-tint">
+            <!-- Section tag: Media (video and audio) -->
+            <section id="media">
+                <!-- Heading tag (h2): section title -->
+                <h2>Media</h2>
+                <!-- Paragraph tag: short note about the media -->
+                <p>A short introduction video and voice clip:</p>
+                <!-- Div tag: groups video + audio side by side using Flexbox -->
+                <div class="media-group">
+                    <!-- Video tag: embeds an intro video (replace src with your own file) -->
+                    <video controls width="300">
+                        <source src="intro.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <!-- Audio tag: embeds a voice intro clip -->
+                    <audio controls>
+                        <source src="voice-intro.mp3" type="audio/mpeg">
+                        Your browser does not support the audio tag.
+                    </audio>
+                </div>
+            </section>
+        </div>
 
-        <!-- Section tag: Contact form (uses Flexbox to stack fields) -->
-        <section id="contact">
-            <!-- Heading tag (h2): section title -->
-            <h2>Contact Me</h2>
-            <!-- Form tag: lets visitors send a message -->
-            <form action="#" method="post">
-                <!-- Label + input tags: name field -->
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required>
+        <!-- Div tag: plain band wrapping the Contact form -->
+        <div class="band">
+            <!-- Section tag: Contact form (uses Flexbox to stack fields) -->
+            <section id="contact">
+                <!-- Heading tag (h2): section title -->
+                <h2>Contact Me</h2>
+                <!-- Form tag: lets visitors send a message -->
+                <form action="#" method="post">
+                    <!-- Label + input tags: name field -->
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
 
-                <!-- Label + input tags: email field -->
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
+                    <!-- Label + input tags: email field -->
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
 
-                <!-- Label + textarea tags: message field -->
-                <label for="message">Message:</label>
-                <textarea id="message" name="message" rows="4"></textarea>
+                    <!-- Label + textarea tags: message field -->
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4"></textarea>
 
-                <!-- Button tag: submits the form -->
-                <button type="submit">Send</button>
-            </form>
-        </section>
+                    <!-- Button tag: submits the form -->
+                    <button type="submit">Send</button>
+                </form>
+            </section>
+        </div>
 
-        <!-- Footer tag: bottom of the page -->
-        <footer>
-            <!-- Paragraph tag: copyright note -->
-            <p>&copy; 2026 Afnan Salehreh. All rights reserved.</p>
-        </footer>
+    </main>
 
-    </div>
+    <!-- Footer tag: bottom of the page -->
+    <footer>
+        <!-- Paragraph tag: copyright note -->
+        <p>&copy; 2026 Afnan Salehreh. All rights reserved.</p>
+        <!-- Anchor tag: jumps back to the top of the page (id="top" on the body) -->
+        <a id="go" href="#top">Go To Top</a>
+    </footer>
 
 </body>
 </html>

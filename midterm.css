@@ -1,194 +1,218 @@
-/* ===== General page setup ===== */
+/* =========================================================
+   Design tokens (Palestine flag inspired)
+   Paper:  #FAFAF8  page background
+   Ink:    #1C1C1C  primary text
+   Green:  #1B5E3B  primary accent
+   Tint:   #EDF1EC  soft tinted band background
+   Line:   #DCE3DC  hairline rules
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --paper: #FAFAF8;
+    --ink: #1C1C1C;
+    --ink-soft: #5c5c5c;
+    --green: #1B5E3B;
+    --green-dark: #123F28;
+    --tint: #EDF1EC;
+    --line: #DCE3DC;
+}
+
 body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    margin: 0;
-    padding: 40px 20px;
-    background-color: #f7f3ef;
-    color: #333;
+    line-height: 1.65;
 }
 
-.container {
-    max-width: 800px;
-    margin: auto;
-    background: #ffffff;
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-}
-
-/* ===== Header (FLEXBOX) ===== */
-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    border-bottom: 3px solid #e9ecef;
-    padding-bottom: 12px;
-}
-
-h1 {
-    color: #8d6f59;
+/* ===== Hero band ===== */
+.hero {
+    background-color: var(--green);
+    color: #fff;
+    padding: 56px 24px 48px 24px;
     text-align: center;
-    margin: 0;
-    font-size: 2.2em;
+}
+
+.hero-flag {
+    width: 90px;
+    height: auto;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 2.4em;
 }
 
 .major-tag {
-    font-size: 1.1em;
-    color: #7d94ab;
-    margin: 0 0 25px 0;
+    margin: 0;
+    color: #dcefe3;
+    font-size: 1.05em;
 }
 
-h2 {
-    color: #4a342a;
-    margin-top: 30px;
-    border-left: 4px solid #946f52;
-    padding-left: 12px;
-    font-size: 1.4em;
+/* ===== Pill navigation (FLEXBOX) ===== */
+nav {
+    display: flex;
+    justify-content: center;
+    padding: 20px 16px;
+    border-bottom: 1px solid var(--line);
 }
 
-/* ===== Lists ===== */
-ul {
-    padding-left: 20px;
-}
-
-li {
-    margin-bottom: 10px;
-}
-
-.project-title {
-    font-weight: bold;
-    color: #252321;
-}
-
-/* ===== Navigation bar (FLEXBOX) ===== */
 nav ul {
     list-style: none;
     display: flex;
-    flex-wrap: nowrap;
-    gap: 15px;
-    padding: 0px;
-    margin: 15px 0 25px 0;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
 }
 
 nav a {
-    color: #8B5E3C;
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    color: var(--green);
     text-decoration: none;
-    font-weight: bold;
+    font-size: 0.92em;
+    font-weight: 600;
 }
 
 nav a:hover {
-    text-decoration: underline;
-    text-align: center;
-}
-
-/* ===== Languages + Programming side by side (CSS GRID) ===== */
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 30px;
-    margin-top: 20px;
-}
-
-.info-grid section h2 {
-    margin-top: 0;
-}
-
-/* ===== Education table ===== */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
-}
-
-th, td {
-    border: 1px solid #e9ecef;
-    padding: 10px;
-    text-align: left;
-}
-
-th {
-    background-color: #8B5E3C;
+    background-color: var(--green);
     color: #fff;
 }
 
-/* ===== Projects list (FLEXBOX) ===== */
-.projects-list {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+/* ===== Content bands ===== */
+.band {
+    padding: 56px 24px;
 }
 
-.projects-list li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    background-color: #f7f1ea;
-    border-radius: 8px;
-    padding: 12px 15px;
+.band-tint {
+    background-color: var(--tint);
 }
 
-.project-desc {
-    color: #333;
+.band > section {
+    max-width: 760px;
+    margin: 0 auto;
 }
 
-/* ===== Media section (FLEXBOX) ===== */
-.media-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    align-items: center;
-    margin-top: 10px;
+h2 {
+    color: var(--green-dark);
+    margin: 0 0 20px 0;
+    font-size: 1.5em;
+    border-left: 4px solid var(--green);
+    padding-left: 12px;
 }
 
-video, audio {
-    max-width: 100%;
+p {
+    margin: 0 0 20px 0;
+}
+
+/* ===== Images inside the Governorates section ===== */
+.gov-image {
+    display: block;
+    width: 60%;
+    max-width: 420px;
+    height: auto;
+    margin: 24px auto;
+    border-radius: 4px;
 }
 
 /* ===== Contact form (FLEXBOX) ===== */
 form {
     display: flex;
     flex-direction: column;
-    max-width: 400px;
+    max-width: 420px;
+    margin: 0 auto;
 }
 
 form label {
-    margin-top: 10px;
-    font-weight: bold;
+    margin-top: 14px;
+    font-weight: 600;
+    color: var(--green-dark);
 }
 
 form input,
 form textarea {
-    padding: 8px;
-    margin-top: 5px;
-    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid var(--line);
     border-radius: 6px;
     font-family: inherit;
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+form input:focus,
+form textarea:focus {
+    outline: none;
+    border-color: var(--green);
 }
 
 form button {
-    margin-top: 15px;
-    padding: 10px;
-    background-color: #8B5E3C;
+    margin-top: 20px;
+    padding: 12px 28px;
+    background-color: var(--green);
     color: #fff;
     border: none;
     border-radius: 6px;
     cursor: pointer;
+    align-self: flex-start;
 }
 
 form button:hover {
-    background-color: #6F4A2E;
+    background-color: var(--green-dark);
 }
 
 /* ===== Footer ===== */
 footer {
-    margin-top: 30px;
     text-align: center;
-    color: #6c757d;
+    padding: 32px 24px 48px 24px;
+    color: var(--ink-soft);
     font-size: 0.9em;
+}
+
+footer p {
+    margin: 0 0 14px 0;
+}
+
+/* ===== Back to top link ===== */
+#go {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    color: var(--green);
+    text-decoration: none;
+    font-size: 0.85em;
+}
+
+#go:hover {
+    background-color: var(--green);
+    color: #fff;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    .hero {
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 1.9em;
+    }
+
+    .band {
+        padding: 40px 20px;
+    }
+
+    .gov-image {
+        width: 90%;
+    }
 }

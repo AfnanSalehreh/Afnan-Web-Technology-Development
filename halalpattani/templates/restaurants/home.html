@@ -1,0 +1,465 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halal Pattani 🤎</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <!-- LOGO -->
+            <a href="/" class="logo">
+                🍽️ Halal Pattani
+            </a>
+
+            <!-- NAVIGATION -->
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#restaurants">Restaurants</a>
+                <a href="#about">About Us</a>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="nav-actions">
+
+                {% if user.is_authenticated %}
+
+                    <span>
+                        👤 {{ user.username }}
+                    </span>
+
+                    <form
+                        method="post"
+                        action="{% url 'logout' %}"
+                        style="display: inline;"
+                    >
+                        {% csrf_token %}
+                        <button type="submit">
+                            Logout
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}">
+                        LOGIN
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <!-- HERO TEXT -->
+            <div class="hero-text">
+
+                <span class="hero-label">
+                    HALAL FOOD
+                </span>
+
+                <h1>
+                    Discover
+                    <br>
+                    Pattani.
+                </h1>
+
+                <p>
+                    Discover interesting halal restaurants
+                    <br>
+                    in Pattani province
+                </p>
+
+                <!-- SEARCH -->
+                <form method="get" action="{% url 'home' %}" class="search-form">
+
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ query }}"
+                        placeholder="Search restaurants..."
+                    >
+
+                    <button type="submit">
+                        🔍
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- HERO IMAGE -->
+            <div class="hero-image">
+                <div class="hero-image-placeholder">
+                    🍛
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FEATURES
+    ====================================================== -->
+
+    <section class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">🍽️</div>
+            <div>
+                <strong>HALAL FOOD</strong>
+                <p>Halal restaurants</p>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <div>
+                <strong>PATTANI</strong>
+                <p>Restaurants in Pattani</p>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⭐</div>
+            <div>
+                <strong>REVIEWS</strong>
+                <p>Reviews from users</p>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✓</div>
+            <div>
+                <strong>VERIFIED</strong>
+                <p>Verified restaurant information</p>
+            </div>
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RESTAURANTS
+    ====================================================== -->
+
+    <main
+        class="restaurant-section"
+        id="restaurants"
+    >
+
+        <!-- SECTION TITLE -->
+
+        {% if query %}
+
+            <div class="section-heading">
+
+                <span>
+                    SEARCH RESULTS
+                </span>
+
+                <h2>
+                    Search results for
+                    "{{ query }}"
+                </h2>
+
+                <p>
+                    Found {{ restaurants|length }} restaurant{{ restaurants|length|pluralize }}
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <div class="section-heading">
+
+                <span>
+                    OUR RESTAURANTS
+                </span>
+
+                <h2>
+                    Discover
+                    <br>
+                    Halal Food.
+                </h2>
+
+                <p>
+                    Interesting halal restaurants
+                    <br>
+                    in Pattani province
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- RESTAURANT GRID -->
+
+        <div class="restaurant-grid">
+
+            {% for restaurant in restaurants %}
+
+                <!-- RESTAURANT CARD -->
+
+                <article class="restaurant-card">
+
+                    <!-- IMAGE -->
+                    <a
+                        href="{% url 'restaurant_detail' restaurant.pk %}"
+                        class="restaurant-image"
+                    >
+
+                        {% if restaurant.image %}
+
+                            <img
+                                src="{{ restaurant.image.url }}"
+                                alt="{{ restaurant.name }}"
+                            >
+
+                        {% else %}
+
+                            <div class="image-placeholder">
+                                🍛
+                            </div>
+
+                        {% endif %}
+
+                    </a>
+
+
+                    <!-- CARD CONTENT -->
+                    <div class="restaurant-content">
+
+                        <!-- HALAL -->
+                        {% if restaurant.halal_verified %}
+                            <span class="halal-badge">
+                                ✓ HALAL VERIFIED
+                            </span>
+                        {% endif %}
+
+                        <!-- NAME -->
+                        <h3>
+                            {{ restaurant.name }}
+                        </h3>
+
+                        <!-- FOOD TYPE -->
+                        <p class="restaurant-food">
+                            🍴
+                            {{ restaurant.food_type }}
+                        </p>
+
+                        <!-- ADDRESS -->
+                        <p class="restaurant-address">
+                            📍 {{ restaurant.address }}
+                        </p>
+
+                        <!-- RATING -->
+                        <div class="restaurant-rating">
+
+                            {% if restaurant.average_rating > 0 %}
+
+                                ⭐ {{ restaurant.average_rating }}/5
+                                · {{ restaurant.reviews.count }} review{{ restaurant.reviews.count|pluralize }}
+
+                            {% else %}
+
+                                No reviews yet
+
+                            {% endif %}
+
+                        </div>
+
+                        {% if restaurant.description %}
+                            <p class="restaurant-description">
+                                {{ restaurant.description|truncatechars:90 }}
+                            </p>
+                        {% endif %}
+
+
+                        <!-- CARD FOOTER -->
+                        <div class="restaurant-bottom">
+
+                            {% if restaurant.halal_verified %}
+
+                                <span class="verified">
+                                    ✓ Verified
+                                </span>
+
+                            {% else %}
+
+                                <span class="verified">
+                                    Restaurant
+                                </span>
+
+                            {% endif %}
+
+                            <a
+                                href="{% url 'restaurant_detail' restaurant.pk %}"
+                                class="detail-button"
+                            >
+                                View details →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <!-- EMPTY -->
+
+                <div class="no-results">
+
+                    <div class="no-results-icon">
+                        🍽️
+                    </div>
+
+                    <h3>
+                        No restaurants found
+                    </h3>
+
+                    <p>
+                        Try searching by another restaurant name
+                        or food type.
+                    </p>
+
+                    <a
+                        href="/"
+                        class="back-home-button"
+                    >
+                        ← View all restaurants
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         DISCOVER PATTANI
+    ====================================================== -->
+
+    <section
+        class="discover-section"
+        id="about"
+    >
+
+        <div class="discover-content">
+
+            <div class="discover-text">
+
+                <span>
+                    DISCOVER PATTANI
+                </span>
+
+                <h2>
+                    Taste the
+                    <br>
+                    culture.
+                </h2>
+
+                <p>
+                    Explore halal food and interesting restaurants,
+                    and experience the culture
+                    and flavors of Pattani.
+                </p>
+
+                <a
+                    href="#restaurants"
+                    class="discover-button"
+                >
+                    EXPLORE RESTAURANTS →
+                </a>
+
+            </div>
+
+            <div class="discover-image">
+                <div class="discover-image-placeholder">
+                    🍜
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+
+                <h3>
+                    Halal Pattani 🤎
+                </h3>
+
+                <p>
+                    A website for finding halal restaurants
+                    in Pattani province
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="#restaurants">Restaurants</a>
+                <a href="#about">About Us</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <small>
+                © 2026 Halal Pattani
+            </small>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
